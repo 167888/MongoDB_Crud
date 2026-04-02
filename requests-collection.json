@@ -1,0 +1,151 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "CRUD - Usuários",
+  "dateExport": "2024-01-15",
+  "version": "1.1",
+  "folders": [],
+  "requests": [
+    {
+      "containerId": "",
+      "sortNum": 10000,
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "1",
+      "name": "1. CREATE - Novo Usuário",
+      "url": "http://localhost:3000/api/usuarios",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"João da Silva\",\n  \"email\": \"joao@example.com\",\n  \"telefone\": \"(11) 99999-9999\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "containerId": "",
+      "sortNum": 20000,
+      "headers": [],
+      "colId": "1",
+      "name": "2. READ - Listar Todos",
+      "url": "http://localhost:3000/api/usuarios",
+      "method": "GET",
+      "body": {},
+      "tests": []
+    },
+    {
+      "containerId": "",
+      "sortNum": 21000,
+      "headers": [],
+      "colId": "1",
+      "name": "2.1 READ - Com Busca",
+      "url": "http://localhost:3000/api/usuarios?busca=João",
+      "method": "GET",
+      "body": {},
+      "tests": []
+    },
+    {
+      "containerId": "",
+      "sortNum": 22000,
+      "headers": [],
+      "colId": "1",
+      "name": "2.2 READ - Com Paginação",
+      "url": "http://localhost:3000/api/usuarios?pagina=1&limite=5",
+      "method": "GET",
+      "body": {},
+      "tests": []
+    },
+    {
+      "containerId": "",
+      "sortNum": 23000,
+      "headers": [],
+      "colId": "1",
+      "name": "2.3 READ - Busca + Paginação",
+      "url": "http://localhost:3000/api/usuarios?busca=Silva&pagina=1&limite=10",
+      "method": "GET",
+      "body": {},
+      "tests": []
+    },
+    {
+      "containerId": "",
+      "sortNum": 24000,
+      "headers": [],
+      "colId": "1",
+      "name": "2.4 READ - Por ID",
+      "url": "http://localhost:3000/api/usuarios/{{usuarioId}}",
+      "method": "GET",
+      "body": {},
+      "tests": []
+    },
+    {
+      "containerId": "",
+      "sortNum": 30000,
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "1",
+      "name": "3. UPDATE - Atualizar Usuário",
+      "url": "http://localhost:3000/api/usuarios/{{usuarioId}}",
+      "method": "PUT",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"João Silva Santos\",\n  \"email\": \"joao.santos@example.com\",\n  \"telefone\": \"(11) 98888-8888\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "containerId": "",
+      "sortNum": 40000,
+      "headers": [],
+      "colId": "1",
+      "name": "4. DELETE - Deletar Usuário",
+      "url": "http://localhost:3000/api/usuarios/{{usuarioId}}",
+      "method": "DELETE",
+      "body": {},
+      "tests": []
+    },
+    {
+      "containerId": "",
+      "sortNum": 50000,
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "1",
+      "name": "5. Error - Nome Obrigatório",
+      "url": "http://localhost:3000/api/usuarios",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"\",\n  \"email\": \"teste@example.com\",\n  \"telefone\": \"(11) 99999-9999\"\n}"
+      },
+      "tests": []
+    },
+    {
+      "containerId": "",
+      "sortNum": 51000,
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "colId": "1",
+      "name": "6. Error - Email Obrigatório",
+      "url": "http://localhost:3000/api/usuarios",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Maria Silva\",\n  \"email\": \"\",\n  \"telefone\": \"(11) 99999-9999\"\n}"
+      },
+      "tests": []
+    }
+  ]
+}
